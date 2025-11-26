@@ -1,2 +1,2 @@
-INSERT INTO utmn.student (fio)
-VALUES ('Шмелев Антон Юрьевич');
+INSERT INTO utmn.student (fio, passport)
+VALUES ('Шмелев Антон Юрьевич', '123123123');

@@ -11,8 +11,8 @@
 	<groupId>ru.rksp</groupId>
 	<artifactId>shmelev</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>shmelev</name>
-	<description>Лабораторная работа №1 Шмелев Антон</description>
+	<name>data-service</name>
+	<description>Лабораторная работа №2 Шмелев Антон</description>
 	<url/>
 	<licenses>
 		<license/>
@@ -42,7 +42,6 @@
 			<groupId>org.liquibase</groupId>
 			<artifactId>liquibase-core</artifactId>
 		</dependency>
-
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
@@ -90,7 +89,67 @@
 					</excludes>
 				</configuration>
 			</plugin>
+
+			<plugin>
+				<groupId>org.openapitools</groupId>
+				<artifactId>openapi-generator-maven-plugin</artifactId>
+				<version>6.6.0</version>
+
+				<executions>
+					<execution>
+						<id>generate-data-service-api</id>
+						<goals>
+							<goal>generate</goal>
+						</goals>
+						<configuration>
+							<inputSpec>
+								${project.basedir}/src/main/resources/openapi/openapi-data.yaml
+							</inputSpec>
+
+							<generatorName>spring</generatorName>
+
+							<output>${project.build.directory}/generated-sources/openapi</output>
+
+							<apiPackage>ru.rksp.shmelev.api</apiPackage>
+							<modelPackage>ru.rksp.shmelev.api.model</modelPackage>
+
+							<generateSupportingFiles>false</generateSupportingFiles>
+
+							<configOptions>
+								<dateLibrary>java8</dateLibrary>
+								<interfaceOnly>true</interfaceOnly>
+								<useTags>true</useTags>
+								<delegatePattern>false</delegatePattern>
+							</configOptions>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
 		</plugins>
+
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>org.codehaus.mojo</groupId>
+					<artifactId>build-helper-maven-plugin</artifactId>
+					<version>3.5.0</version>
+					<executions>
+						<execution>
+							<id>add-openapi-sources</id>
+							<phase>generate-sources</phase>
+							<goals>
+								<goal>add-source</goal>
+							</goals>
+							<configuration>
+								<sources>
+									<source>${project.build.directory}/generated-sources/openapi</source>
+								</sources>
+							</configuration>
+						</execution>
+					</executions>
+				</plugin>
+			</plugins>
+		</pluginManagement>
 	</build>
 
 </project>
